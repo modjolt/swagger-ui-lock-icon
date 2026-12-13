@@ -1,0 +1,68 @@
+{
+  "apexMod": 2,
+  "minEngine": "0.1.0",
+  "madeWith": "0.3.0-rc.23",
+  "id": "lock-icon",
+  "title": "Swagger UI padlocks that read like real locks: closed until you authorize, open after",
+  "author": "ModJolt",
+  "app": "swagger-api/swagger-ui",
+  "upstream": "https://github.com/swagger-api/swagger-ui.git",
+  "base": {
+    "ref": "v5.36.0",
+    "sha": "d157bfe091710f3a21d4c3be55985293d84b6e57"
+  },
+  "requires": [],
+  "checks": [
+    {
+      "name": "lock-shown",
+      "run": "node \"$MODJOLT_CHECKS/lock.mjs\" shown"
+    },
+    {
+      "name": "stock-unchanged",
+      "run": "node \"$MODJOLT_CHECKS/lock.mjs\" unchanged"
+    }
+  ],
+  "files": [
+    "src/core/components/auth/authorize-btn.jsx",
+    "src/core/components/auth/authorize-operation-btn.jsx",
+    "test/unit/components/authorize-lock-icons.jsx"
+  ],
+  "checkChanges": [
+    {
+      "at": "2026-12-13T11:32:06.645Z",
+      "reason": "specs.mjs: the demo credentials typed into the Authorize dialog are now generated on each run instead of fixed literals (ModJolt export refused a literal password); behaviour checked is unchanged",
+      "files": [
+        "checks/specs.mjs changed"
+      ]
+    }
+  ],
+  "guards": [
+    "stock-unchanged"
+  ],
+  "evidence": {
+    "state": "verified",
+    "proven": [
+      "lock-shown"
+    ],
+    "guards": [
+      "stock-unchanged"
+    ],
+    "on": {
+      "version": "v5.36.0",
+      "commit": "d157bfe091710f3a21d4c3be55985293d84b6e57",
+      "os": "darwin-arm64",
+      "node": "22.22.1",
+      "date": "2026-12-13"
+    }
+  },
+  "setup": {
+    "install": "npm ci",
+    "test": "NODE_ENV=test BABEL_ENV=commonjs BROWSERSLIST_ENV=node-development node_modules/.bin/jest --config ./config/jest/jest.unit.config.js --watchAll=false \"test/unit/components/(operation|operations|authorization-popup|authorize-lock-icons)\\.jsx$\" test/unit/core/plugins/auth/ test/unit/core/plugins/oas3/wrap-auth-selectors.js",
+    "hints": [
+      "package.json has a build script (npm run build-stylesheets && rimraf ./dist/swagger-ui.js ./d). If the app must be built before it runs: modjolt config build \"npm run build\""
+    ],
+    "run": "cd {copy} && NODE_ENV=development BABEL_ENV=development BROWSERSLIST_ENV=browser-development node_modules/.bin/webpack serve --config webpack/dev.js --host 127.0.0.1 --port 3213",
+    "build": "export NODE_ENV=production BABEL_ENV=production; mkdir -p \"$MODJOLT_BUILD/app\" && BROWSERSLIST_ENV=isomorphic-production node_modules/.bin/webpack --config webpack/bundle.js --output-path \"$MODJOLT_BUILD/app\" && BROWSERSLIST_ENV=browser-production node_modules/.bin/webpack --config webpack/standalone.js --output-path \"$MODJOLT_BUILD/app\" && BROWSERSLIST_ENV=browser-production node_modules/.bin/webpack --config webpack/stylesheets.js --output-path \"$MODJOLT_BUILD/app\" && sed -i \"\" \"s/\\*zoom/zoom/g\" \"$MODJOLT_BUILD/app/swagger-ui.css\" && cp dist/index.html dist/index.css dist/swagger-initializer.js dist/favicon-16x16.png dist/favicon-32x32.png \"$MODJOLT_BUILD/app/\" && rm -f \"$MODJOLT_BUILD/app/log.bundle-sizes.swagger-ui.txt\" \"$MODJOLT_BUILD/app/swagger-ui.js\""
+  },
+  "hash": "cdf465a36db3a250bd5c7e6dc09db6b77ebc585f3037f499084415860a746e54"
+}

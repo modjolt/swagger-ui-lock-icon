@@ -1,0 +1,88 @@
+diff --git a/src/core/components/auth/authorize-btn.jsx b/src/core/components/auth/authorize-btn.jsx
+index 21b9ba2c0b59e20d97d6ddde7a52b4c3246a6fef..3cd397418d98bc827fc82effd69f6e2ed7336359 100644
+--- a/src/core/components/auth/authorize-btn.jsx
++++ b/src/core/components/auth/authorize-btn.jsx
+@@ -19,9 +19,9 @@ export default class AuthorizeBtn extends React.Component {
+ 
+     return (
+       <div className="auth-wrapper">
+-        <button className={isAuthorized ? "btn authorize locked" : "btn authorize unlocked"} onClick={onClick}>
++        <button className={isAuthorized ? "btn authorize unlocked" : "btn authorize locked"} onClick={onClick}>
+           <span>Authorize</span>
+-          {isAuthorized ? <LockAuthIcon /> : <UnlockAuthIcon />}
++          {isAuthorized ? <UnlockAuthIcon /> : <LockAuthIcon />}
+         </button>
+       { showPopup && <AuthorizationPopup /> }
+       </div>
+diff --git a/src/core/components/auth/authorize-operation-btn.jsx b/src/core/components/auth/authorize-operation-btn.jsx
+index fcb1fdfd4b73425c45cf19efbe5d8b5c29e8ce80..1e40ff18e3eeff1dce9f0b6b7337b97149323c79 100644
+--- a/src/core/components/auth/authorize-operation-btn.jsx
++++ b/src/core/components/auth/authorize-operation-btn.jsx
+@@ -23,11 +23,12 @@ export default class AuthorizeOperationBtn extends React.Component {
+     const LockAuthOperationIcon = getComponent("LockAuthOperationIcon", true)
+     const UnlockAuthOperationIcon = getComponent("UnlockAuthOperationIcon", true)
+ 
++    // Closed padlock until the operation is authorized, open once it is (#4402)
+     return (
+       <button className="authorization__btn"
+-        aria-label={isAuthorized ? "authorization button locked" : "authorization button unlocked"}
++        aria-label={isAuthorized ? "authorization button unlocked" : "authorization button locked"}
+         onClick={this.onClick}>
+-        {isAuthorized ? <LockAuthOperationIcon className="locked" /> : <UnlockAuthOperationIcon className="unlocked"/>}
++        {isAuthorized ? <UnlockAuthOperationIcon className="unlocked" /> : <LockAuthOperationIcon className="locked"/>}
+       </button>
+ 
+     )
+diff --git a/test/unit/components/authorize-lock-icons.jsx b/test/unit/components/authorize-lock-icons.jsx
+new file mode 100644
+index 0000000000000000000000000000000000000000..b0a762dd16e1b0d5029e1eb40a28fdf4634bd02e
+--- /dev/null
++++ b/test/unit/components/authorize-lock-icons.jsx
+@@ -0,0 +1,47 @@
++import React from "react"
++import { mount } from "enzyme"
++import AuthorizeOperationBtn from "core/components/auth/authorize-operation-btn"
++import AuthorizeBtn from "core/components/auth/authorize-btn"
++
++describe("padlock icons (#4402)", function () {
++  const LockIcon = () => <svg data-icon="lock" />
++  const UnlockIcon = () => <svg data-icon="unlock" />
++  const components = {
++    LockAuthIcon: LockIcon,
++    UnlockAuthIcon: UnlockIcon,
++    LockAuthOperationIcon: LockIcon,
++    UnlockAuthOperationIcon: UnlockIcon,
++    authorizationPopup: () => null,
++  }
++  const getComponent = (name) => components[name]
++
++  it("shows a closed padlock on an operation that is not authorized yet", function () {
++    const wrapper = mount(<AuthorizeOperationBtn isAuthorized={false} getComponent={getComponent} />)
++    const button = wrapper.find("button.authorization__btn")
++    expect(button.prop("aria-label")).toEqual("authorization button locked")
++    expect(wrapper.find(LockIcon).prop("className")).toEqual("locked")
++    expect(wrapper.find(UnlockIcon).length).toEqual(0)
++  })
++
++  it("shows an open padlock on an authorized operation", function () {
++    const wrapper = mount(<AuthorizeOperationBtn isAuthorized={true} getComponent={getComponent} />)
++    const button = wrapper.find("button.authorization__btn")
++    expect(button.prop("aria-label")).toEqual("authorization button unlocked")
++    expect(wrapper.find(UnlockIcon).prop("className")).toEqual("unlocked")
++    expect(wrapper.find(LockIcon).length).toEqual(0)
++  })
++
++  it("shows a closed padlock on the Authorize button until something is authorized", function () {
++    const wrapper = mount(<AuthorizeBtn isAuthorized={false} getComponent={getComponent} />)
++    expect(wrapper.find("button").prop("className")).toEqual("btn authorize locked")
++    expect(wrapper.find(LockIcon).length).toEqual(1)
++    expect(wrapper.find(UnlockIcon).length).toEqual(0)
++  })
++
++  it("shows an open padlock on the Authorize button once authorized", function () {
++    const wrapper = mount(<AuthorizeBtn isAuthorized={true} getComponent={getComponent} />)
++    expect(wrapper.find("button").prop("className")).toEqual("btn authorize unlocked")
++    expect(wrapper.find(UnlockIcon).length).toEqual(1)
++    expect(wrapper.find(LockIcon).length).toEqual(0)
++  })
++})
