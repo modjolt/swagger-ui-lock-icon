@@ -5,8 +5,6 @@
 
 **Official ModJolt mod.** Not endorsed by SmartBear or the Swagger UI project.
 
-**Runs on macOS.** Its checks need a browser, so they do not run on a Mac: ModJolt adds the mod and marks it NOT CHECKED ON THIS MAC. On Linux there is a known issue: in a Debian 13 VM, `npm ci` (npm 10.9) says Swagger UI v5.36.0's own lock file is out of sync, so it stops before the mod.
-
 ![Swagger UI before authorizing: secured operations and the Authorize button show a closed padlock](images/before.png)
 
 In [Swagger UI](https://github.com/swagger-api/swagger-ui) **v5.36.0**, a secured operation and the Authorize button show a **closed** padlock until you have authorized and an **open** one after, like a real lock. Stock shows them the other way round.
@@ -14,6 +12,8 @@ In [Swagger UI](https://github.com/swagger-api/swagger-ui) **v5.36.0**, a secure
 **Asked for in** [swagger-ui #4402](https://github.com/swagger-api/swagger-ui/issues/4402).
 
 ## Install
+
+**Runs on macOS.** Its checks need a browser, so they do not run on a Mac: ModJolt adds the mod and marks it NOT CHECKED ON THIS MAC. On Linux there is a known issue: in a Debian 13 VM, `npm ci` (npm 10.9) says Swagger UI v5.36.0's own lock file is out of sync, so it stops before the mod.
 
 **1.** Once, in Claude Code:
 
