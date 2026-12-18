@@ -9,7 +9,7 @@
 
 In [Swagger UI](https://github.com/swagger-api/swagger-ui) **v5.36.0**, a secured operation and the Authorize button show a **closed** padlock until you have authorized and an **open** one after, like a real lock. Stock shows them the other way round.
 
-**Asked for in** [swagger-ui #4402](https://github.com/swagger-api/swagger-ui/issues/4402).
+**Asked for in** [swagger-ui #4402](https://github.com/swagger-api/swagger-ui/issues/4402) ([our answer](https://github.com/swagger-api/swagger-ui/issues/4402#issuecomment-7825188076)).
 
 ## Install
 
