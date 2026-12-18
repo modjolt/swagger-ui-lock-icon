@@ -3,7 +3,7 @@
 <!-- modjolt:generated start -->
 <img src="images/modjolt-mark.png" alt="ModJolt" width="160">
 
-**Official ModJolt mod.** Not endorsed by SmartBear or the Swagger UI project.
+**Official [ModJolt](https://github.com/modjolt/modjolt) mod.** ModJolt: you describe the feature you want in an app, Claude Code builds it, and ModJolt keeps it working when the app updates. Not endorsed by SmartBear or the Swagger UI project.
 
 ![Swagger UI before authorizing: secured operations and the Authorize button show a closed padlock](images/before.png)
 
